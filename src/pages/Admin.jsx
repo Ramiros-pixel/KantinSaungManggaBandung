@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE } from '../store';
 
 function Admin({ formatRupiah }) {
   const [orders, setOrders] = useState([]);
@@ -15,7 +16,7 @@ function Admin({ formatRupiah }) {
 
     const fetchOrders = async () => {
       try {
-        const response = await fetch('http://localhost:9090/api/orders/list', {
+        const response = await fetch(`${API_BASE}/api/orders/list`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -61,7 +62,7 @@ function Admin({ formatRupiah }) {
 
   const handleMarkPaid = async (id) => {
     try {
-      const response = await fetch(`http://localhost:9090/api/orders/${id}/status?status=paid`, {
+      const response = await fetch(`${API_BASE}/api/orders/${id}/status?status=paid`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('tonggo_jwt')}`
@@ -75,7 +76,7 @@ function Admin({ formatRupiah }) {
 
   const handleMarkDelivered = async (id) => {
     try {
-      const response = await fetch(`http://localhost:9090/api/orders/${id}/delivery?delivered=true`, {
+      const response = await fetch(`${API_BASE}/api/orders/${id}/delivery?delivered=true`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('tonggo_jwt')}`
@@ -90,7 +91,7 @@ function Admin({ formatRupiah }) {
   const handleResetQueue = async () => {
     if (!window.confirm('Yakin ingin mereset antrian? (Biasanya dilakukan di pagi hari)')) return;
     try {
-      const response = await fetch(`http://localhost:9090/api/orders/reset-queue`, {
+      const response = await fetch(`${API_BASE}/api/orders/reset-queue`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('tonggo_jwt')}`
@@ -100,7 +101,7 @@ function Admin({ formatRupiah }) {
         alert('Antrian berhasil direset!');
         // Refresh orders setelah reset
         const token = localStorage.getItem('tonggo_jwt');
-        const res = await fetch('http://localhost:9090/api/orders/list', {
+        const res = await fetch(`${API_BASE}/api/orders/list`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (res.ok) {

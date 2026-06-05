@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { API_BASE } from '../store';
 
 function AdminMenu() {
   const [products, setProducts] = useState([]);
@@ -20,7 +21,7 @@ function AdminMenu() {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:9090/api/products/display');
+      const response = await fetch(`${API_BASE}/api/products/display`);
       if (response.ok) {
         const data = await response.json();
         setProducts(data);
@@ -78,7 +79,7 @@ function AdminMenu() {
     if (!window.confirm('Yakin ingin menghapus menu ini?')) return;
     const token = localStorage.getItem('tonggo_jwt');
     try {
-      const response = await fetch(`http://localhost:9090/api/products/hapus/${id}`, {
+      const response = await fetch(`${API_BASE}/api/products/hapus/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -109,11 +110,11 @@ function AdminMenu() {
     };
 
     try {
-      let url = 'http://localhost:9090/api/products/tambah';
+      let url = `${API_BASE}/api/products/tambah`;
       let method = 'POST';
 
       if (isEditing) {
-        url = `http://localhost:9090/api/products/ubah/${currentId}`;
+        url = `${API_BASE}/api/products/ubah/${currentId}`;
         method = 'PUT';
       }
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { API_BASE } from '../store';
 
 function Order({ addToCart, formatRupiah }) {
   const [menuItems, setMenuItems] = useState([]);
@@ -7,7 +8,7 @@ function Order({ addToCart, formatRupiah }) {
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const response = await fetch('http://localhost:9090/api/products/display');
+        const response = await fetch(`${API_BASE}/api/products/display`);
         if (response.ok) {
           const data = await response.json();
           setMenuItems(data.map(item => {

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { API_BASE } from '../store';
 
 function AdminLogin() {
   const [searchParams] = useSearchParams();
@@ -36,7 +37,7 @@ function AdminLogin() {
 
     try {
       if (mode === 'login') {
-        const response = await fetch('http://localhost:9090/api/auth/login', {
+        const response = await fetch(`${API_BASE}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: formData.email, password: formData.password })
@@ -49,7 +50,7 @@ function AdminLogin() {
         navigate('/admin');
         
       } else if (mode === 'register') {
-        const response = await fetch('http://localhost:9090/api/auth/register', {
+        const response = await fetch(`${API_BASE}/api/auth/register`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ username: formData.username, email: formData.email, password: formData.password })
@@ -64,7 +65,7 @@ function AdminLogin() {
         setTimeout(() => setMode('login'), 2000);
 
       } else if (mode === 'forgot') {
-        const response = await fetch('http://localhost:9090/api/auth/forgot-password', {
+        const response = await fetch(`${API_BASE}/api/auth/forgot-password`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: formData.email })
@@ -85,7 +86,7 @@ function AdminLogin() {
         }
 
       } else if (mode === 'reset') {
-        const response = await fetch('http://localhost:9090/api/auth/reset-password', {
+        const response = await fetch(`${API_BASE}/api/auth/reset-password`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ token: formData.token, newPassword: formData.newPassword })

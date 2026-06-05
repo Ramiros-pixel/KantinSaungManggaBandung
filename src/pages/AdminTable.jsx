@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { API_BASE } from '../store';
 
 function AdminTable() {
   const [tables, setTables] = useState([]);
@@ -24,7 +25,7 @@ function AdminTable() {
   const fetchTables = async () => {
     const token = localStorage.getItem('tonggo_jwt');
     try {
-      const response = await fetch('http://localhost:9090/api/tables', {
+      const response = await fetch(`${API_BASE}/api/tables`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -81,7 +82,7 @@ function AdminTable() {
     if (!window.confirm('Yakin ingin menghapus meja ini?')) return;
     const token = localStorage.getItem('tonggo_jwt');
     try {
-      const response = await fetch(`http://localhost:9090/api/tables/${id}`, {
+      const response = await fetch(`${API_BASE}/api/tables/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -109,11 +110,11 @@ function AdminTable() {
     };
 
     try {
-      let url = 'http://localhost:9090/api/tables';
+      let url = `${API_BASE}/api/tables`;
       let method = 'POST';
 
       if (isEditing) {
-        url = `http://localhost:9090/api/tables/${currentId}`;
+        url = `${API_BASE}/api/tables/${currentId}`;
         method = 'PUT';
       }
 

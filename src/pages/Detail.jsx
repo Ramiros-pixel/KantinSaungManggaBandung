@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Html5Qrcode } from 'html5-qrcode';
+import { API_BASE } from '../store';
 
 function Detail({ cart, updateQty, clearCart, tableNumber, setTableNumber, formatRupiah, setLastOrder }) {
   const navigate = useNavigate();
@@ -81,7 +82,7 @@ function Detail({ cart, updateQty, clearCart, tableNumber, setTableNumber, forma
     setIsProcessing(true);
     try {
       // 1. Create Order
-      const initResp = await fetch(`http://localhost:9090/api/orders/init?tableId=${tId}`, {
+      const initResp = await fetch(`${API_BASE}/api/orders/init?tableId=${tId}`, {
         method: 'POST'
       });
 
@@ -97,7 +98,7 @@ function Detail({ cart, updateQty, clearCart, tableNumber, setTableNumber, forma
 
       // 2. Add Items
       for (const item of cart) {
-        await fetch(`http://localhost:9090/api/keranjang/tambah`, {
+        await fetch(`${API_BASE}/api/keranjang/tambah`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

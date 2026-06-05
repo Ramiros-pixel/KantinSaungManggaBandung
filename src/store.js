@@ -1,11 +1,12 @@
 // State Management
-const API_BASE = 'http://localhost:8080';
+export const API_BASE = import.meta.env.VITE_API_BASE?.trim() || 'http://localhost:9090';
 
 export const api = {
   get: (url) => fetch(API_BASE + url).then(r => r.json()),
 };
 
 export const store = {
+  API_URL: API_BASE,
   cart: [],
   tableNumber: null,
   tableId: null,
